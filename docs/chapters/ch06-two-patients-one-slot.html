@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6: Two Patients, One Slot | System Design</title>
+<meta name="description" content="Chapter 6: Two Patients, One Slot. A beautiful domain model means nothing if the database lets two people take the same slot at the same millisecond.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/chapters/ch06-two-patients-one-slot.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 6: Two Patients, One Slot | System Design">
+<meta property="og:description" content="Chapter 6: Two Patients, One Slot. A beautiful domain model means nothing if the database lets two people take the same slot at the same millisecond.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part I: Foundations</p>
+<h1><span class="num">Chapter 6</span>Two Patients, One Slot</h1>
+<section class="hook"><p>A popular cardiologist has twenty single-patient sessions. Bookings open on a Sunday evening.</p><blockquote><p>Within ten minutes, twenty-three patients held confirmed bookings for them.</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><h2>Why an architect needs this</h2><p class="why">A beautiful domain model means nothing if the database lets two people take the same slot at the same millisecond. You may never write the queries yourself, but you decide where rules are guarded, how data is modelled for reading and writing, and whether a backup can really be restored. Those decisions show up at the busiest minute of the day.</p></section>
+<section><h2>What the chapter covers</h2><ul class="topics"><li>Transactions, isolation levels and locking</li><li>How the database runs your query</li><li>ORMs under load: EF Core, N+1 and the unit of work</li><li>Modelling for writes and reads</li><li>Backups, point-in-time restore and retention</li></ul><p class="rw"><span>Real-world story</span> GitLab’s database outage</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-6.1.png" alt="Taking a place at peak after decision note 18" loading="lazy"><figcaption>Figure 6.1: Taking a place at peak after decision note 18. One of the book's 92 diagrams.</figcaption></figure>
+<section><h2>Practise it</h2><p>Workbook Chapter 6 has a learning plan, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 6.1</span> Name the anomaly</li><li><span class="lab-id">Lab 6.2</span> The right guard for each rule</li><li><span class="lab-id">Lab 6.3</span> Make the slow page fast</li><li><span class="lab-id">Lab 6.4</span> Backups you can prove</li><li><span class="lab-id">Lab 6.5</span> Soft delete, history or erase</li><li><span class="lab-id">Lab 6.6</span> Your turn, TripNest <em>(stretch)</em></li></ol><h3>Starter code in the labs repository</h3><ul class="code-labs"><li><strong>Lab 6.2 The right guard for each rule (hands-on)</strong>: Watch a race oversell, then guard it.<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch06-Lab6.2-Capacity-Race">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch06-Lab6.2-Capacity-Race">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch06-Lab6.2-Capacity-Race">PHP</a></span></li><li><strong>Lab 6.3 Make the slow page fast</strong>: Remove an N+1 and a non-sargable condition.<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch06-Lab6.3-Slow-Patient-History">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch06-Lab6.3-Slow-Patient-History">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch06-Lab6.3-Slow-Patient-History">PHP</a></span></li></ul><p class="sample-link"><a class="btn ghost" href="../preview/workbook-lab.html">See Lab 6.3 from the workbook</a></p></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole story in the book, then practise it with the matching workbook chapter and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="ch05-speaking-the-clinics-language.html"><small>Previous</small>Chapter 5 · Speaking the Clinic’s Language</a><a class="next" href="project-1-document-and-defend-clinichub-v1.html"><small>Next</small>Project 1 · Document and Defend ClinicHub v1</a></nav>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

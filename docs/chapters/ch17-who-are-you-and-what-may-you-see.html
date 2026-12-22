@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 17: Who Are You, and What May You See? | System Design</title>
+<meta name="description" content="Chapter 17: Who Are You, and What May You See?. Some of the worst failures leave every server running and every dashboard green: the system shows the right data to the wrong person.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/chapters/ch17-who-are-you-and-what-may-you-see.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 17: Who Are You, and What May You See? | System Design">
+<meta property="og:description" content="Chapter 17: Who Are You, and What May You See?. Some of the worst failures leave every server running and every dashboard green: the system shows the right data to the wrong person.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part III: Production and Leadership</p>
+<h1><span class="num">Chapter 17</span>Who Are You, and What May You See?</h1>
+<section class="hook"><p>A patient tells no one about her appointment. On Tuesday someone calls her: &quot;We know.&quot; The team looks for who opened her record.</p><blockquote><p>We can tell who signed in. We can&#x27;t tell who looked.</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><h2>Why an architect needs this</h2><p class="why">Some of the worst failures leave every server running and every dashboard green: the system shows the right data to the wrong person. Authentication, authorisation, tenant isolation, audit of who read what, secrets and threat modelling are design decisions, not a checklist for the end. An architect owns them.</p></section>
+<section><h2>What the chapter covers</h2><ul class="topics"><li>Three questions: who, what, and who looked</li><li>Authentication across a system of services</li><li>Authorisation: deny by default, check every object</li><li>Isolating tenants</li><li>Models of permission</li><li>Audit: recording who looked</li><li>Least privilege and secrets</li><li>Encryption: in transit, at rest and in use</li><li>Defence in depth and zero trust</li><li>Threat modelling</li><li>Patching and the supply chain</li><li>Privacy as a design input</li><li>In .NET and SQL Server</li></ul><p class="rw"><span>Real-world story</span> Equifax, 2017</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-17.3.png" alt="Equifax, 2017 the chain of ordinary failures, and the design answer that would have broken each " loading="lazy"><figcaption>Figure 17.3: Equifax, 2017 the chain of ordinary failures, and the design answer that would have broken each . One of the book's 92 diagrams.</figcaption></figure>
+<section><h2>Practise it</h2><p>Workbook Chapter 17 has a learning plan, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 17.1</span> Find the broken access control</li><li><span class="lab-id">Lab 17.2</span> Draw the tenant line through every store</li><li><span class="lab-id">Lab 17.3</span> Choose a permission model and design break-glass</li><li><span class="lab-id">Lab 17.4</span> Size and design the audit log of reads</li><li><span class="lab-id">Lab 17.5</span> Threat-model the forgotten server <em>(stretch)</em></li><li><span class="lab-id">Lab 17.6</span> Your turn, TripNest <em>(stretch)</em></li></ol><h3>Starter code in the labs repository</h3><ul class="code-labs"><li><strong>Lab 17.1 Find the broken access control</strong>: Close five open endpoints.<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch17-Lab17.1-Broken-Access-Control">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch17-Lab17.1-Broken-Access-Control">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch17-Lab17.1-Broken-Access-Control">PHP</a></span></li></ul></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole story in the book, then practise it with the matching workbook chapter and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="ch16-when-the-building-burns.html"><small>Previous</small>Chapter 16 · When the Building Burns</a><a class="next" href="ch18-shipping-containers.html"><small>Next</small>Chapter 18 · Shipping Containers</a></nav>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

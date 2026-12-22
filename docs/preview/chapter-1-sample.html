@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 sample: From Senior Developer to Architect | System Design</title>
+<meta name="description" content="Read the opening of Chapter 1 of System Design: Karim becomes ClinicHub’s architect and makes two classic mistakes.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/preview/chapter-1-sample.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 1 sample: From Senior Developer to Architect | System Design">
+<meta property="og:description" content="Read the opening of Chapter 1 of System Design: Karim becomes ClinicHub’s architect and makes two classic mistakes.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html" aria-current="page">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap reading">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · <a href="../chapters/ch01-from-senior-developer-to-architect.html">Chapter 1</a> · Sample</p>
+<p class="kicker">Sample from the book · Part I: Foundations</p>
+<h1><span class="num">Chapter 1</span>From Senior Developer to Architect</h1>
+<div class="prose"><p>This chapter shows what an architect actually does, how architect thinking differs from developer thinking, and what kinds of architects exist. You also meet ClinicHub, the system you will design, break and fix throughout the book.</p>
+<p>If you are learning on your own or taking the course, start with the learning plan in Workbook Chapter 1, then read this chapter, then do the workbook’s labs.</p>
+<blockquote>
+<p><strong>A note on the stories.</strong> ClinicHub, its people and its numbers are invented for this book, so that each problem can arrive exactly when it is needed. The real-world stories are not invented. Each one is checked against its sources, which are listed at the end of the chapter.</p>
+</blockquote>
+<h2 class="sec" id="the-monday-karim-became-an-architect">The Monday Karim became an architect</h2>
+<p><em>ClinicHub story (invented)</em></p>
+<p>ClinicHub began as a booking system for a single dental clinic. Two years later, all 38 clinics of the Rahma chain used it. Patients booked from their phones, receptionists managed the day's queue, and doctors saw their schedules on a tablet. Behind it sat one ASP.NET Core application, one SQL Server database and six developers.</p>
+<p>Karim was the most senior of those six. He had written the booking engine, he knew where every awkward query lived, and when production broke at night, people called him.</p>
+<p>On a Monday morning Mona, ClinicHub's co-founder and CEO, called him into her office. "We signed Nile Care," she said. "A hundred and twenty clinics. They want lab results inside the app and SMS reminders before every visit. They go live in four months." She paused. "We need someone to think about the whole system, not just the next ticket. You're our architect now."</p>
+<p>Karim walked back to his desk with one question in his head: which technologies should we use? It felt like the right question. It was the question that had made him good at his job.</p>
+<p>It was also the first mistake.</p>
+<h2 class="sec" id="attempt-1-the-best-developer-in-the-room">Attempt 1: the best developer in the room</h2>
+<p>Karim did what had always worked. He chose the tools himself. The lab integration needed messages between ClinicHub and Nile Care's lab system, so he picked a message broker he had wanted to try for a year and spent two weekends wiring it in. He took the hardest tickets. He asked to review every pull request, so that nothing would break his design.</p>
+<p>Three weeks later the cracks showed.</p>
+<ul>
+<li><p><strong>The review queue:</strong> 23 pull requests were waiting for Karim. Hassan, a developer who also kept production running, had been blocked for four days.</p></li>
+<li><p><strong>The knowledge gap:</strong> nobody else understood the broker. When it stopped delivering messages on a Friday night, only Karim could fix it, and he was at a family dinner.</p></li>
+<li><p><strong>The missing question:</strong> Yara, the product manager, asked in a planning meeting whether Nile Care's receptionists would be able to see Rahma's patients. Karim had not asked himself that question once.</p></li>
+</ul>
+<p>None of these problems was a coding problem. Karim had made his own output bigger, but the team's output smaller. Every decision lived in his head, so every decision had to pass through him.</p>
+<blockquote>
+<p><strong>Architect's notebook · Karim, week 3</strong></p>
+<p>I treated architecture as "the hardest code". But the architect's real output is not code. It is decisions that other people can build on without asking me. Right now there is no decision anyone can build on, because none of them is written down, and the most important one (keeping clinics apart) was never made.</p>
+</blockquote>
+<h2 class="sec" id="attempt-2-the-big-design-document">Attempt 2: the big design document</h2>
+<p>Karim swung to the other extreme. He stopped coding and wrote a design document. It took three weeks and ran to 46 pages. It split ClinicHub into nine microservices, each with its own database, connected by an event bus and running on Kubernetes. It was clean, modern and complete.</p>
+<p>The review meeting lasted forty minutes.</p>
+<p>Mona asked what it would cost to run each month and whether it fitted in the four months they had. The document did not say. Hassan asked who would operate nine services, nine databases and a cluster, with a team of six that already had one person on call. The document did not say. Yara asked how a clinic manager would change the clinic's opening hours, the most common support request they received. That flow was not in the document at all.</p>
+<p>Later, Karim checked the document's view history. Nobody had read past page ten.</p>
+<p>This time the problem was not that decisions lived in his head. The problem was where the decisions started. Karim had started from solutions (microservices, an event bus, Kubernetes) and worked backwards to the problem. He had designed for a scale ClinicHub did not have: even after Nile Care, the busiest moment of the day would be about 160 bookings a minute at 9 a.m., which one well-indexed SQL Server handles comfortably. And he had ignored the constraints that were real: six people, four months, a fixed budget and a team whose skills were in .NET and SQL Server.</p>
+<blockquote>
+<p><strong>Architect's notebook · Karim, week 6</strong></p>
+<p>I designed the system I wanted to build, not the system ClinicHub needs. A design is only good relative to a goal and a set of constraints, and I never wrote either down. Next time: problem first, numbers second, options third, and only then a choice.</p>
+</blockquote>
+</div>
+<div class="to-be-continued"><p><strong>The sample ends here.</strong> In Attempt 3, Karim stops answering and starts asking: about the business goal, what hurts in production and what users complain about. He turns vague wishes into statements he can test, finds the three decisions that are expensive to change, and writes each one down in three lines. Then the chapter shows what an architect actually does, how architect thinking differs from developer thinking, the types of architects, and how Amazon’s API mandate drew boundaries between teams.</p></div>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Chapter 1 continues with the decision that held, the concepts behind it and the Amazon story. Workbook Chapter 1 has the learning plan and six labs, starting with tracing a request through ClinicHub’s starter code.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

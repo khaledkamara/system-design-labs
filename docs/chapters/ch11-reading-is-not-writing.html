@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11: Reading Is Not Writing | System Design</title>
+<meta name="description" content="Chapter 11: Reading Is Not Writing. Once data is spread across services, the people who read it (managers, reports, dashboards) want very different things from the people who write it.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/chapters/ch11-reading-is-not-writing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 11: Reading Is Not Writing | System Design">
+<meta property="og:description" content="Chapter 11: Reading Is Not Writing. Once data is spread across services, the people who read it (managers, reports, dashboards) want very different things from the people who write it.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part II: Distributed Systems</p>
+<h1><span class="num">Chapter 11</span>Reading Is Not Writing</h1>
+<section class="hook"><p>A live operations dashboard goes up on a Thursday and everyone likes it. On the first Monday of the month, sixty managers open it at 8:55.</p><blockquote><p>We have one copy of the data serving two masters.</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><h2>Why an architect needs this</h2><p class="why">Once data is spread across services, the people who read it (managers, reports, dashboards) want very different things from the people who write it. Replicas, partitions, read models and the families of NoSQL databases are the tools. Knowing which to use, and what each one costs in freshness, is a decision that shows up on the busiest morning of the month.</p></section>
+<section><h2>What the chapter covers</h2><ul class="topics"><li>The reading problem in a system of services</li><li>Replication</li><li>Partitioning and sharding</li><li>Separating reads from writes: CQRS</li><li>Databases for transactions and databases for analysis</li><li>The families of NoSQL databases</li></ul><p class="rw"><span>Real-world story</span> Discord moves its messages, twice</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-11.1.png" alt="Which screens read the primary and which read the replica" loading="lazy"><figcaption>Figure 11.1: Which screens read the primary and which read the replica. One of the book's 92 diagrams.</figcaption></figure>
+<section><h2>Practise it</h2><p>Workbook Chapter 11 has a learning plan, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 11.1</span> Replica or primary</li><li><span class="lab-id">Lab 11.2</span> Build a read model</li><li><span class="lab-id">Lab 11.3</span> Partition and shard</li><li><span class="lab-id">Lab 11.4</span> Choose a store</li><li><span class="lab-id">Lab 11.5</span> Transactions and analysis</li><li><span class="lab-id">Lab 11.6</span> Your turn, TripNest <em>(stretch)</em></li></ol><h3>Starter code in the labs repository</h3><ul class="code-labs"><li><strong>Lab 11.2 Build a read model</strong>: A projection that is safe to replay.<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch11-Lab11.2-Read-Model">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch11-Lab11.2-Read-Model">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch11-Lab11.2-Read-Model">PHP</a></span></li></ul></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole story in the book, then practise it with the matching workbook chapter and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="ch10-messages-in-the-night.html"><small>Previous</small>Chapter 10 · Messages in the Night</a><a class="next" href="ch12-moving-house-while-living-in-it.html"><small>Next</small>Chapter 12 · Moving House While Living In It</a></nav>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

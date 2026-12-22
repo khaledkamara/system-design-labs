@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Design: From Software Developer To Software Architect</title>
+<meta name="description" content="A story-driven system design book for senior developers becoming architects, with a workbook and labs. 23 chapters, 3 projects and 92 diagrams.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="System Design: From Software Developer To Software Architect">
+<meta property="og:description" content="A story-driven system design book for senior developers becoming architects, with a workbook and labs. 23 chapters, 3 projects and 92 diagrams.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="index.html#contents">Chapters</a><a href="preview/chapter-1-sample.html">Read a sample</a><a href="preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-text">
+<p class="series">From Software Developer To <b>Software Architect</b></p>
+<h1>System <b>Design</b></h1>
+<p class="lead">Every system starts small. This book is about what you decide next. Follow one clinic-booking app as it grows into a platform for hospital chains, and learn to make the architecture decisions that hold.</p>
+<p class="facts">23 chapters · 3 projects · 92 diagrams · a workbook with labs for every chapter</p>
+<p><a class="btn" href="preview/chapter-1-sample.html">Read the opening of Chapter 1</a> <a class="btn ghost light" href="#get-the-books">Get the books</a></p>
+</div>
+<div class="hero-covers"><img src="assets/img/book-cover.jpg" alt="System Design, the book: dark cover" width="300" height="450"><img src="assets/img/workbook-cover.jpg" alt="System Design: The Workbook, white cover" width="300" height="450"></div>
+</div></section>
+
+<div class="wrap">
+<section class="intro">
+<h2>The manual for a change nobody trains you for</h2>
+<p>Most developers do not decide to become architects. It happens to them. One day you are the person who writes the best code on the team, and the next you are the person who has to decide how the system should be built, and defend that decision in a room full of people who disagree.</p>
+<p><em>System Design</em> follows ClinicHub, an invented clinic-booking company, from a single app for one dental clinic to a multi-tenant platform for hospital chains. Every chapter opens with a real problem, tries the obvious fix, watches it break, and finds the decision that holds. Beside the running story, a true story from companies such as Amazon, Netflix, Discord and GitLab shows the same lesson at full scale.</p>
+</section>
+
+<section class="three">
+<div><h3>The book</h3><p>The story of each problem, the attempts that failed and the decision that held, then the concepts behind it, the traps, and a real-world story. The examples use C#, ASP.NET Core and SQL Server, and the decisions apply to any stack.</p></div>
+<div><h3>The workbook</h3><p>Same chapter numbers. For every chapter: a learning plan with times, tips, common mistakes, six labs with expected results and answers, a concept summary and a self-test. <a href="preview/workbook-lab.html">See a lab</a>.</p></div>
+<div><h3>The labs</h3><p>Starter code for the hands-on labs in C#, Python and PHP, free and open source. Tests that fail at the start tell you what the lab wants. <a href="https://github.com/khaledkamara/system-design-labs">Open the repository</a>.</p></div>
+</section>
+
+<section class="who">
+<h2>Who it’s for</h2>
+<ul>
+<li>Senior developers who are now asked to decide, not only to build</li>
+<li>Tech leads and new architects who want their reasoning to hold up in the room</li>
+<li>Developers preparing for system design interviews who want to understand the why, not memorise diagrams</li>
+<li>Self-learners and study groups: read the chapter, follow the workbook’s plan, do the labs</li>
+</ul>
+</section>
+
+<section id="contents" class="contents">
+<h2>What each chapter covers, and why it matters</h2>
+<p>Open any chapter to see what it covers, why an architect needs it, one diagram from the book, and the labs that go with it.</p>
+<section class="part"><h3>Part I: Foundations</h3><p class="muted">One application, built well: decisions, qualities, code structure, monolith or services, the domain and the database.</p><ol class="cards"><li><a href="chapters/ch01-from-senior-developer-to-architect.html"><span class="num">Chapter 1</span><strong>From Senior Developer to Architect</strong><span class="teaser">The skills that made you the best developer in the room are not the skills the new job asks for.</span></a></li><li><a href="chapters/ch02-fast-enough-for-whom.html"><span class="num">Chapter 2</span><strong>Fast Enough for Whom?</strong><span class="teaser">Customers ask for &quot;fast&quot; and &quot;always up&quot;.</span></a></li><li><a href="chapters/ch03-the-fat-controller.html"><span class="num">Chapter 3</span><strong>The Fat Controller</strong><span class="teaser">Most systems do not fail because of the big architecture diagram.</span></a></li><li><a href="chapters/ch04-one-box-or-many.html"><span class="num">Chapter 4</span><strong>One Box or Many?</strong><span class="teaser">&quot;Should we move to microservices?&quot; is the question every architect is asked, and the honest answer is often no, or not yet.</span></a></li><li><a href="chapters/ch05-speaking-the-clinics-language.html"><span class="num">Chapter 5</span><strong>Speaking the Clinic’s Language</strong><span class="teaser">The hardest part of most systems is not the technology but the business it serves.</span></a></li><li><a href="chapters/ch06-two-patients-one-slot.html"><span class="num">Chapter 6</span><strong>Two Patients, One Slot</strong><span class="teaser">A beautiful domain model means nothing if the database lets two people take the same slot at the same millisecond.</span></a></li><li><a href="chapters/project-1-document-and-defend-clinichub-v1.html"><span class="num">Project 1</span><strong>Document and Defend ClinicHub v1</strong><span class="teaser">A decision that lives only in your head has to be explained again every time someone new joins, and it cannot be checked by anyone else.</span></a></li></ol></section><section class="part"><h3>Part II: Distributed Systems</h3><p class="muted">What changes when work spreads across machines: the network, boundaries, contracts, messages, reads, migration, scale, failure and AI.</p><ol class="cards"><li><a href="chapters/ch07-the-network-is-not-reliable.html"><span class="num">Chapter 7</span><strong>The Network Is Not Reliable</strong><span class="teaser">The moment your system spans more than one process, every call can succeed, fail, or leave you not knowing which.</span></a></li><li><a href="chapters/ch08-where-does-one-service-end.html"><span class="num">Chapter 8</span><strong>Where Does One Service End?</strong><span class="teaser">Deciding to split a system is the easy part.</span></a></li><li><a href="chapters/ch09-contracts-between-strangers.html"><span class="num">Chapter 9</span><strong>Contracts Between Strangers</strong><span class="teaser">Every seam between services is a promise to people you may never meet.</span></a></li><li><a href="chapters/ch10-messages-in-the-night.html"><span class="num">Chapter 10</span><strong>Messages in the Night</strong><span class="teaser">Messages let services work without waiting for each other, and they also let a single reminder arrive three times at midnight.</span></a></li><li><a href="chapters/ch11-reading-is-not-writing.html"><span class="num">Chapter 11</span><strong>Reading Is Not Writing</strong><span class="teaser">Once data is spread across services, the people who read it (managers, reports, dashboards) want very different things from the people who write it.</span></a></li><li><a href="chapters/ch12-moving-house-while-living-in-it.html"><span class="num">Chapter 12</span><strong>Moving House While Living In It</strong><span class="teaser">Most architecture work is not greenfield.</span></a></li><li><a href="chapters/ch13-ten-times-the-clinics.html"><span class="num">Chapter 13</span><strong>Ten Times the Clinics</strong><span class="teaser">Buying more servers is the first idea when load grows and rarely the right one, because the bottleneck simply moves.</span></a></li><li><a href="chapters/ch14-designed-to-fail.html"><span class="num">Chapter 14</span><strong>Designed to Fail</strong><span class="teaser">Parts of every real system fail all the time, and the slow failures hurt more than the crashes.</span></a></li><li><a href="chapters/ch15-the-new-component.html"><span class="num">Chapter 15</span><strong>The New Component</strong><span class="teaser">A language model is a component that can be fluent and confidently wrong in the same sentence.</span></a></li><li><a href="chapters/project-2-clinichub-v2-after-migration.html"><span class="num">Project 2</span><strong>ClinicHub v2 After Migration</strong><span class="teaser">Sooner or later someone asks you to design a whole system in an hour, in a design review, an investor meeting or a job interview.</span></a></li></ol></section><section class="part"><h3>Part III: Production and Leadership</h3><p class="muted">Running and leading it: disaster recovery, security, platforms, releases, multi-tenancy, governance, the business and the biggest system in the book.</p><ol class="cards"><li><a href="chapters/ch16-when-the-building-burns.html"><span class="num">Chapter 16</span><strong>When the Building Burns</strong><span class="teaser">High availability keeps you running when a server dies.</span></a></li><li><a href="chapters/ch17-who-are-you-and-what-may-you-see.html"><span class="num">Chapter 17</span><strong>Who Are You, and What May You See?</strong><span class="teaser">Some of the worst failures leave every server running and every dashboard green: the system shows the right data to the wrong person.</span></a></li><li><a href="chapters/ch18-shipping-containers.html"><span class="num">Chapter 18</span><strong>Shipping Containers</strong><span class="teaser">Where your system runs, and who looks after what it runs on, decides how fast you can patch, scale and recover.</span></a></li><li><a href="chapters/ch19-release-without-fear.html"><span class="num">Chapter 19</span><strong>Release Without Fear</strong><span class="teaser">Changes cause most outages, and releasing less often makes each release more dangerous, not less.</span></a></li><li><a href="chapters/ch20-many-clinics-one-system.html"><span class="num">Chapter 20</span><strong>Many Clinics, One System</strong><span class="teaser">Software sold as a service is built for many customers at once, and every one of them wants to feel like the only one.</span></a></li><li><a href="chapters/ch21-decisions-that-outlive-you.html"><span class="num">Chapter 21</span><strong>Decisions That Outlive You</strong><span class="teaser">Good decisions decay as teams grow and the people who made them move on.</span></a></li><li><a href="chapters/ch22-the-architect-in-the-room.html"><span class="num">Chapter 22</span><strong>The Architect in the Room</strong><span class="teaser">Much of an architect&#x27;s work happens away from the code: understanding how the business makes money, finding what a customer needs inside what they ask for, estimating honestly and presenting to people who will never read a diagram.</span></a></li><li><a href="chapters/ch23-the-big-one.html"><span class="num">Chapter 23</span><strong>The Big One</strong><span class="teaser">At very large scale a few hot paths decide everything, and the numbers have to come before the diagrams.</span></a></li><li><a href="chapters/final-project-the-architecture-review.html"><span class="num">Final project</span><strong>The Architecture Review</strong><span class="teaser">At the end of the biggest pieces of work, someone from outside asks whether the system is sound.</span></a></li></ol></section>
+</section>
+
+<section class="previews">
+<h2>Try before you buy</h2>
+<div class="two">
+<a class="preview-card" href="preview/chapter-1-sample.html"><span class="kicker">From the book</span><strong>The opening of Chapter 1</strong><span>Karim becomes ClinicHub’s architect on a Monday morning, and gets it wrong twice.</span></a>
+<a class="preview-card light" href="preview/workbook-lab.html"><span class="kicker">From the workbook</span><strong>Lab 6.3: Make the slow page fast</strong><span>A full lab and a few self-test questions, with starter code in three languages.</span></a>
+</div>
+</section>
+
+<section id="get-the-books" class="buy">
+<h2>Get the books</h2>
+<p>Digital editions, PDF and EPUB. The store links will appear here as soon as each store is live.</p>
+<ul class="stores"><li><strong>Leanpub</strong><span>Book, workbook or both as a bundle. PDF and EPUB.</span><a class="btn disabled" href="#get-the-books" aria-disabled="true">Link coming soon</a></li><li><strong>Gumroad</strong><span>Book, workbook or both. PDF and EPUB.</span><a class="btn disabled" href="#get-the-books" aria-disabled="true">Link coming soon</a></li><li><strong>Amazon Kindle</strong><span>Book and workbook as Kindle e-books.</span><a class="btn disabled" href="#get-the-books" aria-disabled="true">Link coming soon</a></li></ul>
+</section>
+
+<section class="author">
+<h2><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> About the author</h2>
+<p>The Architect has spent sixteen years building .NET systems in healthcare, e-commerce, education, real estate, logistics and charity. Has served as CTO of a SaaS company, leading a team of more than twenty engineers, and has built multi-tenant platforms from scratch. Now leads software architecture and R&amp;D, and teaches developers in live online classes.</p>
+<p class="muted">Next in the series: <em>From Software Developer To AI Engineer</em>.</p>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

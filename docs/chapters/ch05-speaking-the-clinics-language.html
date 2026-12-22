@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5: Speaking the Clinic’s Language | System Design</title>
+<meta name="description" content="Chapter 5: Speaking the Clinic’s Language. The hardest part of most systems is not the technology but the business it serves.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/chapters/ch05-speaking-the-clinics-language.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 5: Speaking the Clinic’s Language | System Design">
+<meta property="og:description" content="Chapter 5: Speaking the Clinic’s Language. The hardest part of most systems is not the technology but the business it serves.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part I: Foundations</p>
+<h1><span class="num">Chapter 5</span>Speaking the Clinic’s Language</h1>
+<section class="hook"><p>Two requests arrive in the same week: group physiotherapy sessions and walk-in patients. In the planning meeting, one innocent question splits the room.</p><blockquote><p>Everyone in the room was using the same word, and nobody meant the same thing.</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><h2>Why an architect needs this</h2><p class="why">The hardest part of most systems is not the technology but the business it serves. When one word means three things to three teams, one shared model becomes a trap. Domain-driven design gives you the tools to hear those differences and draw boundaries where the business really has them, and to know when a simple form is enough.</p></section>
+<section><h2>What the chapter covers</h2><ul class="topics"><li>Why DDD? Complexity lives in the domain</li><li>Ubiquitous language and bounded contexts</li><li>Context mapping</li><li>Aggregates, entities and value objects</li><li>Domain events</li></ul><p class="rw"><span>Real-world story</span> Uber organises its microservices into domains</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-5.1.png" alt="ClinicHub&#x27;s four bounded contexts and how they talk" loading="lazy"><figcaption>Figure 5.1: ClinicHub&#x27;s four bounded contexts and how they talk. One of the book's 92 diagrams.</figcaption></figure>
+<section><h2>Practise it</h2><p>Workbook Chapter 5 has a learning plan, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 5.1</span> One word, many meanings</li><li><span class="lab-id">Lab 5.2</span> Event storm a lab test</li><li><span class="lab-id">Lab 5.3</span> Draw the context map</li><li><span class="lab-id">Lab 5.4</span> Value objects and an aggregate</li><li><span class="lab-id">Lab 5.5</span> Domain events</li><li><span class="lab-id">Lab 5.6</span> Your turn, TripNest <em>(stretch)</em></li></ol><h3>Starter code in the labs repository</h3><ul class="code-labs"><li><strong>Lab 5.4 Value objects and an aggregate</strong>: Money and the Visit aggregate.<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch05-Lab5.4-Money-And-Visit">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch05-Lab5.4-Money-And-Visit">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch05-Lab5.4-Money-And-Visit">PHP</a></span></li></ul></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole story in the book, then practise it with the matching workbook chapter and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="ch04-one-box-or-many.html"><small>Previous</small>Chapter 4 · One Box or Many?</a><a class="next" href="ch06-two-patients-one-slot.html"><small>Next</small>Chapter 6 · Two Patients, One Slot</a></nav>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

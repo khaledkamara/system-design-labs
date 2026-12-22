@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 19: Release Without Fear | System Design</title>
+<meta name="description" content="Chapter 19: Release Without Fear. Changes cause most outages, and releasing less often makes each release more dangerous, not less.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/chapters/ch19-release-without-fear.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 19: Release Without Fear | System Design">
+<meta property="og:description" content="Chapter 19: Release Without Fear. Changes cause most outages, and releasing less often makes each release more dangerous, not less.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part III: Production and Leadership</p>
+<h1><span class="num">Chapter 19</span>Release Without Fear</h1>
+<section class="hook"><p>A Thursday release adds a small age check. On Saturday morning patients with no date of birth on file cannot book, and nothing on the dashboards has moved.</p><blockquote><p>A failed age check was not a server error.</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><h2>Why an architect needs this</h2><p class="why">Changes cause most outages, and releasing less often makes each release more dangerous, not less. Continuous delivery, canary releases, feature flags, changes that survive a rollback and alerts that watch what users feel are what let a team ship many times a day and sleep at night.</p></section>
+<section><h2>What the chapter covers</h2><ul class="topics"><li>Why changes cause outages</li><li>Continuous integration and continuous delivery</li><li>Deploying is not releasing</li><li>Deployment strategies</li><li>Changes that survive a rollback</li><li>Observability</li><li>Alerts that mean something</li><li>When it breaks anyway: incident response</li><li>Learning from incidents: blameless postmortems</li><li>In .NET and SQL Server</li></ul><p class="rw"><span>Real-world story</span> CrowdStrike, 19 July 2024</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-19.3.png" alt="CrowdStrike, 19 July 2024 two update paths, and how one content file reached every sensor at onc" loading="lazy"><figcaption>Figure 19.3: CrowdStrike, 19 July 2024 two update paths, and how one content file reached every sensor at onc. One of the book's 92 diagrams.</figcaption></figure>
+<section><h2>Practise it</h2><p>Workbook Chapter 19 has a learning plan, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 19.1</span> Measure delivery and shrink the batch</li><li><span class="lab-id">Lab 19.2</span> A pipeline, and a release that survives its rollback</li><li><span class="lab-id">Lab 19.3</span> Canary analysis and feature flags</li><li><span class="lab-id">Lab 19.4</span> Alerts that mean something</li><li><span class="lab-id">Lab 19.5</span> Run the incident, write the review <em>(stretch)</em></li><li><span class="lab-id">Lab 19.6</span> Your turn, TripNest <em>(stretch)</em></li></ol><p class="muted">The labs for this chapter are done on paper: you decide, estimate, draw and write decision notes. The workbook has the steps, expected results and answers.</p></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole story in the book, then practise it with the matching workbook chapter and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="ch18-shipping-containers.html"><small>Previous</small>Chapter 18 · Shipping Containers</a><a class="next" href="ch20-many-clinics-one-system.html"><small>Next</small>Chapter 20 · Many Clinics, One System</a></nav>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

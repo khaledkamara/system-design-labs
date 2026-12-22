@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3: The Fat Controller | System Design</title>
+<meta name="description" content="Chapter 3: The Fat Controller. Most systems do not fail because of the big architecture diagram.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/chapters/ch03-the-fat-controller.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 3: The Fat Controller | System Design">
+<meta property="og:description" content="Chapter 3: The Fat Controller. Most systems do not fail because of the big architecture diagram.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part I: Foundations</p>
+<h1><span class="num">Chapter 3</span>The Fat Controller</h1>
+<section class="hook"><p>A hospital chain wants to book through an API and check insurance before every booking. The developer opens the file where bookings happen and scrolls. It takes a while.</p><blockquote><p>The controller was 1,200 lines long.</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><h2>Why an architect needs this</h2><p class="why">Most systems do not fail because of the big architecture diagram. They fail inside one application, where every rule ends up in the file where it was easiest to put. Knowing where rules should live, which parts may depend on which, and when clean architecture is worth its ceremony decides how fast your team can change the code next year.</p></section>
+<section><h2>What the chapter covers</h2><ul class="topics"><li>SOLID at the level of the architecture</li><li>Coupling, cohesion and separation of concerns</li><li>DRY, KISS and YAGNI, and when they pull against each other</li><li>The styles compared</li><li>Writing the simple parts fast</li><li>Our own pattern: the Declared Page</li></ul><p class="rw"><span>Real-world story</span> Netflix gets ready for change</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-3.2.png" alt="Dependencies toward the database, or toward the domain" loading="lazy"><figcaption>Figure 3.2: Dependencies toward the database, or toward the domain. One of the book's 92 diagrams.</figcaption></figure>
+<section><h2>Practise it</h2><p>Workbook Chapter 3 has a learning plan, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 3.1</span> Who asks for this change?</li><li><span class="lab-id">Lab 3.2</span> Ports for lab results</li><li><span class="lab-id">Lab 3.3</span> Move one use case out of a controller</li><li><span class="lab-id">Lab 3.4</span> Duplication or not, and which style</li><li><span class="lab-id">Lab 3.5</span> A Declared Page and its limits <em>(stretch)</em></li><li><span class="lab-id">Lab 3.6</span> Your turn, TripNest <em>(stretch)</em></li></ol><h3>Starter code in the labs repository</h3><ul class="code-labs"><li><strong>Lab 3.2 Ports for lab results</strong>: Write two driven ports against the core&#x27;s types.<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch03-Lab3.2-Lab-Result-Ports">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch03-Lab3.2-Lab-Result-Ports">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch03-Lab3.2-Lab-Result-Ports">PHP</a></span></li><li><strong>Lab 3.3 Move one use case out of a controller</strong>: Characterisation tests, a use case, a thin controller.<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch03-Lab3.3-Cancel-Use-Case">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch03-Lab3.3-Cancel-Use-Case">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch03-Lab3.3-Cancel-Use-Case">PHP</a></span></li><li><strong>Lab 3.5 A Declared Page and its limits</strong>: Declare the Rooms screen with Attritect.<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch03-Lab3.5-Declared-Page">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch03-Lab3.5-Declared-Page">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch03-Lab3.5-Declared-Page">PHP</a></span></li></ul></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole story in the book, then practise it with the matching workbook chapter and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="ch02-fast-enough-for-whom.html"><small>Previous</small>Chapter 2 · Fast Enough for Whom?</a><a class="next" href="ch04-one-box-or-many.html"><small>Next</small>Chapter 4 · One Box or Many?</a></nav>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

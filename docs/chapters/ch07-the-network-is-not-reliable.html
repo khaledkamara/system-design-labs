@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7: The Network Is Not Reliable | System Design</title>
+<meta name="description" content="Chapter 7: The Network Is Not Reliable. The moment your system spans more than one process, every call can succeed, fail, or leave you not knowing which.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/chapters/ch07-the-network-is-not-reliable.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 7: The Network Is Not Reliable | System Design">
+<meta property="og:description" content="Chapter 7: The Network Is Not Reliable. The moment your system spans more than one process, every call can succeed, fail, or leave you not knowing which.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part II: Distributed Systems</p>
+<h1><span class="num">Chapter 7</span>The Network Is Not Reliable</h1>
+<section class="hook"><p>The payment provider has a slow hour. ClinicHub&#x27;s client gives up after ten seconds and tries again. The provider received every request and charges the card every time.</p><blockquote><p>Every call to another system has three outcomes: it worked, it failed, or we don&#x27;t know. Our code only had two.</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><h2>Why an architect needs this</h2><p class="why">The moment your system spans more than one process, every call can succeed, fail, or leave you not knowing which. Code that treats a timeout as a failure will one day charge a card twice. Idempotency, delivery guarantees and honest consistency trade-offs are the foundation for every distributed design that follows.</p></section>
+<section><h2>What the chapter covers</h2><ul class="topics"><li>The fallacies of distributed computing</li><li>Three outcomes, not two</li><li>Delivery guarantees</li><li>Idempotency</li><li>Consistency trade-offs: CAP, PACELC, ACID and BASE</li><li>Time and order</li><li>Seeing across the network</li></ul><p class="rw"><span>Real-world story</span> Amazon&#x27;s Dynamo and the shopping cart</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-7.1.png" alt="An idempotency key for every payment (decision note 21)" loading="lazy"><figcaption>Figure 7.1: An idempotency key for every payment (decision note 21). One of the book's 92 diagrams.</figcaption></figure>
+<section><h2>Practise it</h2><p>Workbook Chapter 7 has a learning plan, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 7.1</span> Three outcomes for every call</li><li><span class="lab-id">Lab 7.2</span> Design an idempotent operation</li><li><span class="lab-id">Lab 7.3</span> Timeouts, retries and their arithmetic</li><li><span class="lab-id">Lab 7.4</span> A webhook handler that survives</li><li><span class="lab-id">Lab 7.5</span> Decide what to favour</li><li><span class="lab-id">Lab 7.6</span> Your turn, TripNest <em>(stretch)</em></li></ol><h3>Starter code in the labs repository</h3><ul class="code-labs"><li><strong>Lab 7.2 Design an idempotent operation</strong>: An idempotency key, and the retry loop bug.<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch07-Lab7.2-Idempotent-Booking">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch07-Lab7.2-Idempotent-Booking">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch07-Lab7.2-Idempotent-Booking">PHP</a></span></li><li><strong>Lab 7.4 A webhook handler that survives</strong>: Signature, repeats, forward-only states.<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch07-Lab7.4-Webhook-Handler">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch07-Lab7.4-Webhook-Handler">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch07-Lab7.4-Webhook-Handler">PHP</a></span></li></ul></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole story in the book, then practise it with the matching workbook chapter and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="project-1-document-and-defend-clinichub-v1.html"><small>Previous</small>Project 1 · Document and Defend ClinicHub v1</a><a class="next" href="ch08-where-does-one-service-end.html"><small>Next</small>Chapter 8 · Where Does One Service End?</a></nav>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

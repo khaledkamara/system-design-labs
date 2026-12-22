@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbook preview: Lab 6.3, Make the slow page fast | System Design</title>
+<meta name="description" content="A complete lab and five self-test questions from System Design: The Workbook, Chapter 6, with starter code in C#, Python and PHP.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/preview/workbook-lab.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Workbook preview: Lab 6.3, Make the slow page fast | System Design">
+<meta property="og:description" content="A complete lab and five self-test questions from System Design: The Workbook, Chapter 6, with starter code in C#, Python and PHP.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html" aria-current="page">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap reading workbook">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · <a href="../chapters/ch06-two-patients-one-slot.html">Chapter 6</a> · Workbook preview</p>
+<p class="kicker">Sample from the workbook · Workbook Chapter 6: Two Patients, One Slot</p>
+<h1><span class="num">Workbook preview</span>One lab and a few self-test questions</h1>
+<p>Every workbook chapter has a guide (a learning plan with times, tips, common mistakes, useful tables and a glossary), six labs, an answer key with a self-check rubric, a concept summary and a self-test. Here is one complete lab from Chapter 6, which is about the database: concurrency, queries, data modelling and backups.</p>
+<h2 class="sec">The labs in Workbook Chapter 6</h2>
+<ol class="labs"><li><span class="lab-id">Lab 6.1</span> Name the anomaly</li><li><span class="lab-id">Lab 6.2</span> The right guard for each rule</li><li><span class="lab-id">Lab 6.3</span> Make the slow page fast</li><li><span class="lab-id">Lab 6.4</span> Backups you can prove</li><li><span class="lab-id">Lab 6.5</span> Soft delete, history or erase</li><li><span class="lab-id">Lab 6.6</span> Your turn, TripNest <em>(stretch)</em></li></ol>
+<p class="muted">Every lab ends with a three-line decision note in your decision journal: the decision, why, and what it costs.</p>
+<div class="lab-box prose"><h2 id="lab-63-make-the-slow-page-fast">Lab 6.3: Make the slow page fast</h2>
+<p><strong>Scenario.</strong> The “Patient history” page shows a patient’s visits from the last two years, with the clinician’s name and the procedures. It takes three seconds for patients with many visits. Here is the code and the SQL it produces:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode csharp"><code class="sourceCode cs"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">var</span> visits <span class="op">=</span> await _db<span class="op">.</span><span class="fu">Visits</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">Where</span><span class="op">(</span>v <span class="op">=&gt;</span> v<span class="op">.</span><span class="fu">PatientId</span> <span class="op">==</span> patientId</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>             <span class="op">&amp;&amp;</span> v<span class="op">.</span><span class="fu">ServiceDate</span><span class="op">.</span><span class="fu">Year</span> <span class="op">&gt;=</span> DateTime<span class="op">.</span><span class="fu">Today</span><span class="op">.</span><span class="fu">Year</span> <span class="op">-</span> <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">OrderByDescending</span><span class="op">(</span>v <span class="op">=&gt;</span> v<span class="op">.</span><span class="fu">ServiceDate</span><span class="op">)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">ToListAsync</span><span class="op">();</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">foreach</span> <span class="op">(</span><span class="dt">var</span> v <span class="kw">in</span> visits<span class="op">)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    rows<span class="op">.</span><span class="fu">Add</span><span class="op">(</span><span class="kw">new</span> <span class="fu">HistoryRow</span><span class="op">(</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        v<span class="op">.</span><span class="fu">ServiceDate</span><span class="op">,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        v<span class="op">.</span><span class="fu">Clinician</span><span class="op">.</span><span class="fu">FullName</span><span class="op">,</span>                        <span class="co">// lazy loading</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        v<span class="op">.</span><span class="fu">Procedures</span><span class="op">.</span><span class="fu">Select</span><span class="op">(</span>p <span class="op">=&gt;</span> p<span class="op">.</span><span class="fu">Code</span><span class="op">).</span><span class="fu">ToList</span><span class="op">()</span>    <span class="co">// lazy loading</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">));</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> v.<span class="op">*</span> <span class="kw">FROM</span> clinical.Visits v</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> v.PatientId <span class="op">=</span> @p <span class="kw">AND</span> DATEPART(<span class="dt">year</span>, v.ServiceDate) <span class="op">&gt;=</span> @y</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> v.ServiceDate <span class="kw">DESC</span>;</span></code></pre></div>
+<p>The Visits table has 14 million rows and an index on PatientId only. A patient with many visits has 120 in two years.</p>
+<p><strong>Steps.</strong></p>
+<ol type="1">
+<li><p>How many queries does the page send for a patient with 120 visits?</p></li>
+<li><p>Name every problem you can see in the code and the SQL.</p></li>
+<li><p>Rewrite the query as one projection, with a sargable condition.</p></li>
+<li><p>Propose one index for the page, and say which columns it includes and why.</p></li>
+<li><p>Name one more setting or habit that would have caught this before release.</p></li>
+</ol>
+<p><strong>Expected result.</strong> A query count, four or more problems, a rewritten query, one index and one habit.</p>
+<p><strong>Decision note.</strong> Write a decision note for the index.</p>
+</div>
+<p class="langs-line"><strong>Do it in code:</strong> the starter project for this lab, with tests that fail until the page is fast, is in the labs repository in <a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch06-Lab6.3-Slow-Patient-History">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch06-Lab6.3-Slow-Patient-History">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch06-Lab6.3-Slow-Patient-History">PHP</a>.</p>
+<h2 class="sec">Five questions from the Chapter 6 self-test</h2>
+<p>The full self-test has twelve questions. The answers, with the reasoning, are in the workbook.</p>
+<div class="prose selftest"><ol type="1">
+<li><p>Two transactions read a counter of 5, both add one and both save 6. Name the anomaly.</p></li>
+<li><p>Why does a check written in application code not protect a rule when two requests run at the same time?</p></li>
+<li><p>Which condition can use an index on CreatedAt to seek?</p>
+<ul>
+<li><p>a) YEAR(CreatedAt) = 2026</p></li>
+<li><p>b) CONVERT(date, CreatedAt) = @day</p></li>
+<li><p>c) CreatedAt &gt;= @start AND CreatedAt &lt; @end</p></li>
+<li><p>d) DATEADD(day, 1, CreatedAt) &gt; @t</p></li>
+</ul></li>
+<li><p>What is the N+1 query problem, and what are two ways to fix it in an ORM?</p></li>
+<li><p>Two administrators each check that no shift overlaps, then each add a different shift, and the two new shifts overlap. Which anomaly is this, and what stops it?</p>
+<ul>
+<li><p>a) Dirty read; read committed</p></li>
+<li><p>b) Write skew; serializable isolation or a lock on the range being checked</p></li>
+<li><p>c) Lost update; a version column</p></li>
+<li><p>d) Phantom read; snapshot isolation</p></li>
+</ul></li>
+</ol>
+</div>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>The workbook has the answer key for this lab, the rubric, the Chapter 6 summary and all twelve self-test questions with answers, and the same for every other chapter.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

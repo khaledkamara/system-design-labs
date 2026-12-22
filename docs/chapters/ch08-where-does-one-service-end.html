@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8: Where Does One Service End? | System Design</title>
+<meta name="description" content="Chapter 8: Where Does One Service End?. Deciding to split a system is the easy part.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/chapters/ch08-where-does-one-service-end.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 8: Where Does One Service End? | System Design">
+<meta property="og:description" content="Chapter 8: Where Does One Service End?. Deciding to split a system is the easy part.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part II: Distributed Systems</p>
+<h1><span class="num">Chapter 8</span>Where Does One Service End?</h1>
+<section class="hook"><p>Thirty developers in four teams ship one monolith every Thursday, and every Thursday is a negotiation. A finished feature waits a week whenever another team&#x27;s tests fail. The CEO asks for one thing.</p><blockquote><p>Teams that can ship without waiting for each other.</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><h2>Why an architect needs this</h2><p class="why">Deciding to split a system is the easy part. Deciding where to cut is what makes services independent or turns them into a distributed monolith that is slower and harder than what you had. Boundaries drawn by nouns look tidy on a slide; boundaries drawn by how things change are the ones that let teams ship alone.</p></section>
+<section><h2>What the chapter covers</h2><ul class="topics"><li>Finding boundaries</li><li>Database per service</li><li>Service size and the distributed monolith</li><li>Backends for frontends and microfrontends</li><li>Planning the migration</li></ul><p class="rw"><span>Real-world story</span> Shopify’s boundaries, measured</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-8.1.png" alt="Service boundaries and one writer for patient data" loading="lazy"><figcaption>Figure 8.1: Service boundaries and one writer for patient data. One of the book's 92 diagrams.</figcaption></figure>
+<section><h2>Practise it</h2><p>Workbook Chapter 8 has a learning plan, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 8.1</span> Read the change history</li><li><span class="lab-id">Lab 8.2</span> Spot the distributed monolith</li><li><span class="lab-id">Lab 8.3</span> Share data without sharing tables</li><li><span class="lab-id">Lab 8.4</span> Design a backend for a front end</li><li><span class="lab-id">Lab 8.5</span> Order the migration</li><li><span class="lab-id">Lab 8.6</span> Your turn, TripNest <em>(stretch)</em></li></ol><p class="muted">The labs for this chapter are done on paper: you decide, estimate, draw and write decision notes. The workbook has the steps, expected results and answers.</p></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole story in the book, then practise it with the matching workbook chapter and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="ch07-the-network-is-not-reliable.html"><small>Previous</small>Chapter 7 · The Network Is Not Reliable</a><a class="next" href="ch09-contracts-between-strangers.html"><small>Next</small>Chapter 9 · Contracts Between Strangers</a></nav>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>

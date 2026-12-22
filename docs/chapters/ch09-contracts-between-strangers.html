@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9: Contracts Between Strangers | System Design</title>
+<meta name="description" content="Chapter 9: Contracts Between Strangers. Every seam between services is a promise to people you may never meet.">
+<link rel="canonical" href="https://khaledkamara.github.io/system-design-labs/chapters/ch09-contracts-between-strangers.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chapter 9: Contracts Between Strangers | System Design">
+<meta property="og:description" content="Chapter 9: Contracts Between Strangers. Every seam between services is a promise to people you may never meet.">
+<meta property="og:image" content="https://khaledkamara.github.io/system-design-labs/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html"><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span><span><small>From Software Developer To</small>System Design</span></a>
+<nav><a href="../index.html#contents">Chapters</a><a href="../preview/chapter-1-sample.html">Read a sample</a><a href="../preview/workbook-lab.html">Workbook preview</a><a href="https://github.com/khaledkamara/system-design-labs">Labs on GitHub</a><a href="../index.html#get-the-books" class="btn-nav">Get the books</a></nav>
+</div></header>
+<main>
+<article class="wrap chapter">
+<p class="crumbs"><a href="../index.html#contents">Contents</a> · Part II: Distributed Systems</p>
+<h1><span class="num">Chapter 9</span>Contracts Between Strangers</h1>
+<section class="hook"><p>On Friday the team tidies two fields in the appointment API. The web app is updated in the same release. Tests pass.</p><blockquote><p>Nobody thought of the phones.</p><cite>From the ClinicHub story in the book</cite></blockquote></section>
+<section><h2>Why an architect needs this</h2><p class="why">Every seam between services is a promise to people you may never meet. A server can change in a minute; a phone app in someone&#x27;s pocket can take nine months to update. Choosing API styles, designing for long-running work and evolving contracts without breaking anyone is how an architect keeps strangers working together.</p></section>
+<section><h2>What the chapter covers</h2><ul class="topics"><li>API styles</li><li>Designing a REST API that people like</li><li>Long-running operations</li><li>Pushing data to clients</li><li>API gateways and service meshes</li><li>Versioning and evolution</li><li>Contract testing</li></ul><p class="rw"><span>Real-world story</span> Stripe’s promise to old code</p></section>
+<figure class="fig"><img src="../assets/img/figures/fig-9.2.png" alt="The right conversation for each seam (decision note 32)" loading="lazy"><figcaption>Figure 9.2: The right conversation for each seam (decision note 32). One of the book's 92 diagrams.</figcaption></figure>
+<section><h2>Practise it</h2><p>Workbook Chapter 9 has a learning plan, these labs with expected results and answers, a summary and a self-test.</p><ol class="labs"><li><span class="lab-id">Lab 9.1</span> Breaking or not?</li><li><span class="lab-id">Lab 9.2</span> Design a REST API people like</li><li><span class="lab-id">Lab 9.3</span> Accept now, finish later</li><li><span class="lab-id">Lab 9.4</span> Push, poll, and pick a style</li><li><span class="lab-id">Lab 9.5</span> Version changes and contract tests</li><li><span class="lab-id">Lab 9.6</span> Your turn, TripNest <em>(stretch)</em></li></ol><h3>Starter code in the labs repository</h3><ul class="code-labs"><li><strong>Lab 9.5 Version changes and contract tests</strong>: A version change class (Part A).<br><span class="langs"><a href="https://github.com/khaledkamara/system-design-labs/tree/main/C%23/Ch09-Lab9.5-Version-Change">C#</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/Python/Ch09-Lab9.5-Version-Change">Python</a> · <a href="https://github.com/khaledkamara/system-design-labs/tree/main/PHP/Ch09-Lab9.5-Version-Change">PHP</a></span></li></ul></section>
+<aside class="cta"><div class="cta-covers"><img src="../assets/img/book-cover.jpg" alt="System Design, book cover" width="120" height="180" loading="lazy"><img src="../assets/img/workbook-cover.jpg" alt="System Design: The Workbook, cover" width="120" height="180" loading="lazy"></div>
+<div><h2>Get the book and the workbook</h2><p>Read the whole story in the book, then practise it with the matching workbook chapter and its labs.</p><p><a class="btn" href="../index.html#get-the-books">Where to buy</a> <a class="btn ghost" href="../preview/chapter-1-sample.html">Read a sample first</a></p></div></aside>
+<nav class="pn"><a class="prev" href="ch08-where-does-one-service-end.html"><small>Previous</small>Chapter 8 · Where Does One Service End?</a><a class="next" href="ch10-messages-in-the-night.html"><small>Next</small>Chapter 10 · Messages in the Night</a></nav>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p><span class="ta" aria-hidden="true"><b>[</b>TA<b>]</b></span> <strong>System Design</strong> and <strong>System Design: The Workbook</strong> by The Architect.</p>
+<p>The code in the <a href="https://github.com/khaledkamara/system-design-labs">labs repository</a> is MIT licensed. The books, their text, figures and labs, and the excerpts on this site are © 2026 The Architect, all rights reserved. The Architect™ and the TA logo are trademarks of the author.</p>
+<p>ClinicHub, its people and its numbers are invented for the book.</p>
+</div></footer>
+</body>
+</html>
