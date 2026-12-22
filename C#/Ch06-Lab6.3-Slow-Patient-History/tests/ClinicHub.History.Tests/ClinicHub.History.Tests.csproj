@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ClinicHub.History\ClinicHub.History.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ClinicHub.CapacityRace/ClinicHub.CapacityRace.csproj" />
+  <Project Path="tests/ClinicHub.CapacityRace.Tests/ClinicHub.CapacityRace.Tests.csproj" />
+</Solution>

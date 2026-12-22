@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ClinicHub.Messaging/ClinicHub.Messaging.csproj" />
+    <Project Path="src/ClinicHub.Ordering/ClinicHub.Ordering.csproj" />
+    <Project Path="src/ClinicHub.Loyalty/ClinicHub.Loyalty.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ClinicHub.OutboxInbox.Tests/ClinicHub.OutboxInbox.Tests.csproj" />
+  </Folder>
+</Solution>

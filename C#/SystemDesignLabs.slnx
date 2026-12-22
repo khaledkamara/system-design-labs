@@ -1,0 +1,61 @@
+<Solution>
+  <Folder Name="/00-ClinicHub-Starter/">
+    <Project Path="00-ClinicHub-Starter/src/ClinicHub.Api/ClinicHub.Api.csproj" />
+    <Project Path="00-ClinicHub-Starter/tests/ClinicHub.Api.Tests/ClinicHub.Api.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch03-Lab3.2-Lab-Result-Ports/">
+    <Project Path="Ch03-Lab3.2-Lab-Result-Ports/src/ClinicHub.LabResults.Core/ClinicHub.LabResults.Core.csproj" />
+    <Project Path="Ch03-Lab3.2-Lab-Result-Ports/tests/ClinicHub.LabResults.Tests/ClinicHub.LabResults.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch03-Lab3.3-Cancel-Use-Case/">
+    <Project Path="Ch03-Lab3.3-Cancel-Use-Case/src/ClinicHub.Cancel.Api/ClinicHub.Cancel.Api.csproj" />
+    <Project Path="Ch03-Lab3.3-Cancel-Use-Case/src/ClinicHub.Cancel.Core/ClinicHub.Cancel.Core.csproj" />
+    <Project Path="Ch03-Lab3.3-Cancel-Use-Case/tests/ClinicHub.Cancel.Tests/ClinicHub.Cancel.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch03-Lab3.5-Declared-Page/">
+    <Project Path="Ch03-Lab3.5-Declared-Page/src/ClinicHub.Settings/ClinicHub.Settings.csproj" />
+    <Project Path="Ch03-Lab3.5-Declared-Page/tests/ClinicHub.Settings.Tests/ClinicHub.Settings.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch04-Lab4.4-Architecture-Test/">
+    <Project Path="Ch04-Lab4.4-Architecture-Test/src/ClinicHub.Modules/ClinicHub.Modules.csproj" />
+    <Project Path="Ch04-Lab4.4-Architecture-Test/tests/ClinicHub.Architecture.Tests/ClinicHub.Architecture.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch05-Lab5.4-Money-And-Visit/">
+    <Project Path="Ch05-Lab5.4-Money-And-Visit/src/ClinicHub.Clinical/ClinicHub.Clinical.csproj" />
+    <Project Path="Ch05-Lab5.4-Money-And-Visit/tests/ClinicHub.Clinical.Tests/ClinicHub.Clinical.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch06-Lab6.2-Capacity-Race/">
+    <Project Path="Ch06-Lab6.2-Capacity-Race/src/ClinicHub.CapacityRace/ClinicHub.CapacityRace.csproj" />
+    <Project Path="Ch06-Lab6.2-Capacity-Race/tests/ClinicHub.CapacityRace.Tests/ClinicHub.CapacityRace.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch06-Lab6.3-Slow-Patient-History/">
+    <Project Path="Ch06-Lab6.3-Slow-Patient-History/src/ClinicHub.History/ClinicHub.History.csproj" />
+    <Project Path="Ch06-Lab6.3-Slow-Patient-History/tests/ClinicHub.History.Tests/ClinicHub.History.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch07-Lab7.2-Idempotent-Booking/">
+    <Project Path="Ch07-Lab7.2-Idempotent-Booking/src/ClinicHub.PartnerApi/ClinicHub.PartnerApi.csproj" />
+    <Project Path="Ch07-Lab7.2-Idempotent-Booking/tests/ClinicHub.PartnerApi.Tests/ClinicHub.PartnerApi.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch07-Lab7.4-Webhook-Handler/">
+    <Project Path="Ch07-Lab7.4-Webhook-Handler/src/ClinicHub.Payments/ClinicHub.Payments.csproj" />
+    <Project Path="Ch07-Lab7.4-Webhook-Handler/tests/ClinicHub.Payments.Tests/ClinicHub.Payments.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch09-Lab9.5-Version-Change/">
+    <Project Path="Ch09-Lab9.5-Version-Change/src/ClinicHub.PartnerContracts/ClinicHub.PartnerContracts.csproj" />
+    <Project Path="Ch09-Lab9.5-Version-Change/tests/ClinicHub.PartnerContracts.Tests/ClinicHub.PartnerContracts.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch10-Lab10.2-Outbox-And-Inbox/">
+    <Project Path="Ch10-Lab10.2-Outbox-And-Inbox/src/ClinicHub.Loyalty/ClinicHub.Loyalty.csproj" />
+    <Project Path="Ch10-Lab10.2-Outbox-And-Inbox/src/ClinicHub.Messaging/ClinicHub.Messaging.csproj" />
+    <Project Path="Ch10-Lab10.2-Outbox-And-Inbox/src/ClinicHub.Ordering/ClinicHub.Ordering.csproj" />
+    <Project Path="Ch10-Lab10.2-Outbox-And-Inbox/tests/ClinicHub.OutboxInbox.Tests/ClinicHub.OutboxInbox.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch11-Lab11.2-Read-Model/">
+    <Project Path="Ch11-Lab11.2-Read-Model/src/ClinicHub.Reporting/ClinicHub.Reporting.csproj" />
+    <Project Path="Ch11-Lab11.2-Read-Model/tests/ClinicHub.Reporting.Tests/ClinicHub.Reporting.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ch17-Lab17.1-Broken-Access-Control/">
+    <Project Path="Ch17-Lab17.1-Broken-Access-Control/src/ClinicHub.Scheduling.Api/ClinicHub.Scheduling.Api.csproj" />
+    <Project Path="Ch17-Lab17.1-Broken-Access-Control/tests/ClinicHub.Scheduling.Api.Tests/ClinicHub.Scheduling.Api.Tests.csproj" />
+  </Folder>
+</Solution>

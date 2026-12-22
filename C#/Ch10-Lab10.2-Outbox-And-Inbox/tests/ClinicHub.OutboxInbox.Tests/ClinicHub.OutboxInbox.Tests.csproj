@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ClinicHub.Ordering\ClinicHub.Ordering.csproj" />
+    <ProjectReference Include="..\..\src\ClinicHub.Loyalty\ClinicHub.Loyalty.csproj" />
+  </ItemGroup>
+</Project>

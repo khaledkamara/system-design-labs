@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ClinicHub's modular monolith, cut down to the classes in the lab's report. One assembly, one namespace per module. -->
+</Project>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ClinicHub.Clinical/ClinicHub.Clinical.csproj" />
+  <Project Path="tests/ClinicHub.Clinical.Tests/ClinicHub.Clinical.Tests.csproj" />
+</Solution>

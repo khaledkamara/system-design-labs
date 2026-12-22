@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ClinicHub.Scheduling.Api/ClinicHub.Scheduling.Api.csproj" />
+  <Project Path="tests/ClinicHub.Scheduling.Api.Tests/ClinicHub.Scheduling.Api.Tests.csproj" />
+</Solution>

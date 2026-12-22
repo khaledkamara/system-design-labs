@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The lab core: no references to HTTP, SQL, SMS or any provider's SDK. -->
+</Project>

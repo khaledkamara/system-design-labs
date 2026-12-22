@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ClinicHub.Cancel.Api\ClinicHub.Cancel.Api.csproj" />
+    <ProjectReference Include="..\..\src\ClinicHub.Cancel.Core\ClinicHub.Cancel.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+  </ItemGroup>
+</Project>
