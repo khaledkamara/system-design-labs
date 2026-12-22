@@ -1,0 +1,59 @@
+{
+    "name": "the-architect/system-design-labs-php",
+    "description": "Starter code for the labs of the book System Design, in PHP.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo_sqlite": "*",
+        "ext-mbstring": "*",
+        "khaledkamara/attritect": "dev-main"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "repositories": [
+        { "type": "vcs", "url": "https://github.com/khaledkamara/Attritect.PHP" }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "ClinicHub\\Starter\\": "00-ClinicHub-Starter/src/",
+            "ClinicHub\\LabResults\\": "Ch03-Lab3.2-Lab-Result-Ports/src/",
+            "ClinicHub\\Cancel\\": "Ch03-Lab3.3-Cancel-Use-Case/src/",
+            "ClinicHub\\Settings\\": "Ch03-Lab3.5-Declared-Page/src/",
+            "ClinicHub\\Modules\\": "Ch04-Lab4.4-Architecture-Test/src/",
+            "ClinicHub\\Clinical\\": "Ch05-Lab5.4-Money-And-Visit/src/",
+            "ClinicHub\\CapacityRace\\": "Ch06-Lab6.2-Capacity-Race/src/",
+            "ClinicHub\\History\\": "Ch06-Lab6.3-Slow-Patient-History/src/",
+            "ClinicHub\\PartnerApi\\": "Ch07-Lab7.2-Idempotent-Booking/src/",
+            "ClinicHub\\Payments\\": "Ch07-Lab7.4-Webhook-Handler/src/",
+            "ClinicHub\\PartnerContracts\\": "Ch09-Lab9.5-Version-Change/src/",
+            "ClinicHub\\Outbox\\": "Ch10-Lab10.2-Outbox-And-Inbox/src/",
+            "ClinicHub\\Reporting\\": "Ch11-Lab11.2-Read-Model/src/",
+            "ClinicHub\\Scheduling\\": "Ch17-Lab17.1-Broken-Access-Control/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ClinicHub\\Starter\\Tests\\": "00-ClinicHub-Starter/tests/",
+            "ClinicHub\\LabResults\\Tests\\": "Ch03-Lab3.2-Lab-Result-Ports/tests/",
+            "ClinicHub\\Cancel\\Tests\\": "Ch03-Lab3.3-Cancel-Use-Case/tests/",
+            "ClinicHub\\Settings\\Tests\\": "Ch03-Lab3.5-Declared-Page/tests/",
+            "ClinicHub\\Modules\\Tests\\": "Ch04-Lab4.4-Architecture-Test/tests/",
+            "ClinicHub\\Clinical\\Tests\\": "Ch05-Lab5.4-Money-And-Visit/tests/",
+            "ClinicHub\\CapacityRace\\Tests\\": "Ch06-Lab6.2-Capacity-Race/tests/",
+            "ClinicHub\\History\\Tests\\": "Ch06-Lab6.3-Slow-Patient-History/tests/",
+            "ClinicHub\\PartnerApi\\Tests\\": "Ch07-Lab7.2-Idempotent-Booking/tests/",
+            "ClinicHub\\Payments\\Tests\\": "Ch07-Lab7.4-Webhook-Handler/tests/",
+            "ClinicHub\\PartnerContracts\\Tests\\": "Ch09-Lab9.5-Version-Change/tests/",
+            "ClinicHub\\Outbox\\Tests\\": "Ch10-Lab10.2-Outbox-And-Inbox/tests/",
+            "ClinicHub\\Reporting\\Tests\\": "Ch11-Lab11.2-Read-Model/tests/",
+            "ClinicHub\\Scheduling\\Tests\\": "Ch17-Lab17.1-Broken-Access-Control/tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
