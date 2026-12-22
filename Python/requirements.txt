@@ -1,0 +1,4 @@
+# Everything the Python labs need. Python 3.11 or later.
+pytest>=8
+# Attritect for Python, the Declared Page engine (used by the starter and Lab 3.5). Not on PyPI yet.
+attritect @ git+https://github.com/khaledkamara/Attritect.Python
